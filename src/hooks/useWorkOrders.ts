@@ -36,8 +36,7 @@ export function useWorkOrders() {
       setError(null);
       
       // Test Supabase connection
-      console.log('📡 Supabase URL:', import.meta.env.VITE_SUPABASE_URL);
-      console.log('🔑 Supabase Key exists:', !!import.meta.env.VITE_SUPABASE_ANON_KEY);
+      console.log('📡 Neon URL:', import.meta.env.VITE_NEON_URL);
       
       // First, let's test if we can connect to Supabase at all
       console.log('🧪 Testing Supabase connection...');
@@ -81,8 +80,7 @@ export function useWorkOrders() {
       console.error('❌ Full error details:', {
         message: err instanceof Error ? err.message : 'Unknown error',
         stack: err instanceof Error ? err.stack : undefined,
-        supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
-        hasAnonKey: !!import.meta.env.VITE_SUPABASE_ANON_KEY
+        neonUrl: import.meta.env.VITE_NEON_URL
       });
       setError(err instanceof Error ? err.message : 'Failed to fetch work orders');
     } finally {
